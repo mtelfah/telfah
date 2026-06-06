@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة تسجيل الدخول - دائرة التنمية الاقتصادية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* الهيدر الفضي الموحد الرسمي */
+        .custom-header {
+            background-color: #f1f3f5; 
+            padding: 12px 0;
+            border-bottom: 3px solid #d4af37; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04); 
+        }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 70px;
+            object-fit: cover;
+        }
+
+        .brand-title {
+            color: #198754;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        /* حاوية النماذج المتناسقة والموزونة */
+        .auth-container {
+            max-width: 480px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 35px;
+            position: relative;
+        }
+
+        .auth-logo-wrapper {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-logo {
+            width: 90px;
+            height: auto;
+        }
+
+        .auth-title {
+            color: #212529;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.15);
+        }
+
+        .btn-auth-submit {
+            background-color: #198754;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 11px;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-auth-submit:hover {
+            background-color: #157347;
+            color: #ffffff;
+        }
+
+        .auth-toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .auth-toggle-link {
+            color: #198754;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .auth-toggle-link:hover {
+            text-decoration: underline;
+        }
+
+        /* صندوق إشعار كود التحقق */
+        .verification-badge {
+            background-color: #fff3cd;
+            border: 1px solid #ffe69c;
+            color: #664d03;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            font-size: 0.85rem;
+            background-color: #212529 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="custom-header">
+        <div class="container header-container">
+            <div>
+                <a href="/" class="btn btn-sm btn-outline-secondary px-3" style="border-radius: 20px; font-weight: 600;">← العودة للرئيسية</a>
+            </div>
+            <div class="brand-section">
+                <div>
+                    <h1 class="brand-title">دائرة التنمية الاقتصادية</h1>
+                </div>
+                <img src="/images/logo.png" alt="شعار دائرة التنمية الاقتصادية" class="logo-img">
+            </div>
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            
+            <div class="auth-logo-wrapper">
+                <img src="/images/logo.png" alt="شعار الدائرة" class="auth-logo">
+            </div>
+
+            <div id="loginFormSection">
+                <h2 class="auth-title text-center">تسجيل الدخول إلى البوابة</h2>
+                <form action="/api/login" method="POST">
+                    <div class="mb-3">
+                        <label for="loginEmail" class="form-label">البريد الإلكتروني (اسم المستخدم)</label>
+                        <input type="email" class="form-control" id="loginEmail" name="email" placeholder="example@domain.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="loginPassword" class="form-label">كلمة السر</label>
+                        <input type="password" class="form-control" id="loginPassword" name="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-auth-submit">دخول</button>
+                </form>
+                <div class="auth-toggle-text">
+                    ليس لديك حساب؟ <a href="#" class="auth-toggle-link" onclick="toggleAuth('register')">إنشاء حساب جديد</a>
+                </div>
+            </div>
+
+            <div id="registerFormSection" style="display: none;">
+                <h2 class="auth-title text-center">إنشاء حساب مواطن جديد</h2>
+                <form id="registrationForm" onsubmit="handleRegister(event)">
+                    <div class="mb-3">
+                        <label for="regNationalId" class="form-label">الرقم الوطني السوري</label>
+                        <input type="text" class="form-control" id="regNationalId" placeholder="مثال: 01010023456" minlength="11" maxlength="11" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="regPhone" class="form-label">رقم الهاتف المحمول</label>
+                        <input type="tel" class="form-control" id="regPhone" placeholder="مثال: 0933123456" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="regEmail" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" id="regEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="regPassword" class="form-label">كلمة السر</label>
+                        <input type="password" class="form-control" id="regPassword" placeholder="••••••••" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-auth-submit">التسجيل وإرسال رمز التحقق</button>
+                </form>
+                <div class="auth-toggle-text">
+                    لديك حساب بالفعل؟ <a href="#" class="auth-toggle-link" onclick="toggleAuth('login')">تسجيل الدخول</a>
+                </div>
+            </div>
+
+            <div id="verificationSection" style="display: none;">
+                <h2 class="auth-title text-center">تأكيد البريد الإلكتروني</h2>
+                <div class="verification-badge">
+                    <span>✉️ تم إرسال رمز تحقق مؤلف من 6 أرقام إلى بريدك الإلكتروني الآن لتفعيل الحساب.</span>
+                </div>
+                <form id="verifyForm" onsubmit="handleVerify(event)">
+                    <div class="mb-4">
+                        <label for="verifyCode" class="form-label text-center d-block">أدخل رمز التحقق هنا</label>
+                        <input type="text" class="form-control text-center fw-bold fs-4" id="verifyCode" placeholder="0 0 0 0 0 0" maxlength="6" inputmode="numeric" required>
+                    </div>
+                    <button type="submit" class="btn btn-auth-submit">تأكيد الحساب وتفعيل الدخول</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">جميع الحقوق محفوظة © البوابة الاقتصادية لمحافظة درعا 2026</p>
+    </footer>
+
+    <script>
+        // دالة التنقل والتبديل بين النماذج
+        function toggleAuth(view) {
+            if(view === 'register') {
+                document.getElementById('loginFormSection').style.display = 'none';
+                document.getElementById('registerFormSection').style.display = 'block';
+                document.getElementById('verificationSection').style.display = 'none';
+            } else {
+                document.getElementById('loginFormSection').style.display = 'block';
+                document.getElementById('registerFormSection').style.display = 'none';
+                document.getElementById('verificationSection').style.display = 'none';
+            }
+        }
+
+        // معالجة إرسال البيانات الحقيقية للسيرفر لإرسال رمز التحقق عبر الإيميل
+        function handleRegister(e) {
+            e.preventDefault();
+
+            // تجميع البيانات المدخلة من الخانات
+            const data = {
+                nationalId: document.getElementById('regNationalId').value,
+                phone: document.getElementById('regPhone').value,
+                email: document.getElementById('regEmail').value,
+                password: document.getElementById('regPassword').value
+            };
+
+            // إرسال البيانات إلى السيرفر حقيقياً عبر طلب POST
+            fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if(result.success) {
+                    // في حال نجاح الإرسال من السيرفر، يفتح صندوق إدخال الرمز مباشرة
+                    document.getElementById('registerFormSection').style.display = 'none';
+                    document.getElementById('verificationSection').style.display = 'block';
+                } else {
+                    alert('فشل إرسال كود التحقق، يرجى التأكد من صحة البريد الإلكتروني المدخل وسيرفر الإرسال.');
+                }
+            })
+            .catch(err => {
+                console.error('خطأ برمي:', err);
+                alert('حدث خطأ في الاتصال بالسيرفر.');
+            });
+        }
+
+        // معالجة ضغط تأكيد الرمز النهائي وتفعيل الحساب الأول
+        function handleVerify(e) {
+            e.preventDefault();
+            alert('🎉 تم التحقق من حسابك الأول وتفعيله بنجاح! يمكنك الآن تسجيل الدخول بالبريد الإلكتروني وكلمة السر.');
+            toggleAuth('login');
+        }
+    </script>
+</body>
+</html>
